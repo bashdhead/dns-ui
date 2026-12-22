@@ -29,11 +29,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Sir-MmD/dns-ui/internal/engine"
-	"github.com/Sir-MmD/dns-ui/internal/geo"
-	"github.com/Sir-MmD/dns-ui/internal/logs"
-	"github.com/Sir-MmD/dns-ui/internal/pki"
-	"github.com/Sir-MmD/dns-ui/internal/version"
+	"github.com/bashdhead/dns-ui/internal/engine"
+	"github.com/bashdhead/dns-ui/internal/geo"
+	"github.com/bashdhead/dns-ui/internal/logs"
+	"github.com/bashdhead/dns-ui/internal/pki"
+	"github.com/bashdhead/dns-ui/internal/version"
 )
 
 // JoinToken is what the panel puts (base64 JSON) in the install command.

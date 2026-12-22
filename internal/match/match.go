@@ -17,7 +17,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Sir-MmD/dns-ui/internal/geo"
+	"github.com/bashdhead/dns-ui/internal/geo"
 )
 
 // Group is the input for one DNS group.

@@ -14,11 +14,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Sir-MmD/dns-ui/internal/geo"
-	"github.com/Sir-MmD/dns-ui/internal/logs"
-	"github.com/Sir-MmD/dns-ui/internal/match"
-	"github.com/Sir-MmD/dns-ui/internal/resolver"
-	"github.com/Sir-MmD/dns-ui/internal/store"
+	"github.com/bashdhead/dns-ui/internal/geo"
+	"github.com/bashdhead/dns-ui/internal/logs"
+	"github.com/bashdhead/dns-ui/internal/match"
+	"github.com/bashdhead/dns-ui/internal/resolver"
+	"github.com/bashdhead/dns-ui/internal/store"
 )
 
 // GroupConf is a DNS group forwarded through this engine.

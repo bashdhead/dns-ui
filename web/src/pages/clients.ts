@@ -1,4 +1,5 @@
-import { $, bytes, closeModals, confirmBox, del, esc, fail, flag, get, icon, openModal, patch, post, put, start, toast } from '../common';
+import { $, bytes, closeModals, confirmBox, del, esc, fail, fetchMyIPs, flag, get, icon, openModal, patch, post, put, start, toast } from '../common';
+import { type MyIPResult } from '../my-ip';
 
 interface Group { id: number; name: string }
 interface Client {
@@ -7,8 +8,33 @@ interface Client {
 }
 
 start(async st => {
-  if (st && !st.whitelist) { $('on').hidden = true; $('gate').hidden = false; return; }
   let groups: Group[] = [], clients: Client[] = [];
+  const showMyIPs = (result: MyIPResult) => {
+    const el = $('my-ip-result');
+    el.innerHTML = [false, true].map(v6 => {
+      const a = result.addresses.find(a => a.ip.includes(':') === v6);
+      const family = v6 ? 'IPv6' : 'IPv4';
+      if (!a) return '<p class="muted">' + family + ' could not be detected.</p>';
+      return '<p><b>' + family + '</b> <span class="mono">' + esc(a.ip) + '</span> · '
+        + (a.added ? 'Added to ' : 'Already added to ') + '<b>' + esc(a.client.name) + '</b>'
+        + (a.client.blocked ? ' (currently blocked)' : a.client.throttled ? ' (throttled)' : '') + '</p>';
+    }).join('');
+    el.hidden = false;
+  };
+  document.addEventListener('clients:my-ip', e => {
+    showMyIPs((e as CustomEvent<MyIPResult>).detail);
+    if (!st || st.whitelist) load().catch(fail);
+  });
+  const fetchButton = $<HTMLButtonElement>('fetch-my-ip');
+  fetchButton.addEventListener('click', async () => {
+    fetchButton.disabled = true; fetchButton.classList.add('busy');
+    $('my-ip-result').hidden = false;
+    $('my-ip-result').textContent = 'Fetching your IPv4 and IPv6 addresses…';
+    try { await fetchMyIPs(); }
+    catch (e) { $('my-ip-result').textContent = e instanceof Error ? e.message : String(e); fail(e); }
+    finally { fetchButton.disabled = false; fetchButton.classList.remove('busy'); }
+  });
+  if (st && !st.whitelist) { $('on').hidden = true; $('gate').hidden = false; $('client-tools').hidden = true; return; }
   const gname = (id: number) => (groups.find(g => g.id === id) || { name: '#' + id }).name;
 
   function row(c: Client, i: number): string {

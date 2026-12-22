@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Sir-MmD/dns-ui/internal/store"
+	"github.com/bashdhead/dns-ui/internal/store"
 )
 
 // General is Settings > General.

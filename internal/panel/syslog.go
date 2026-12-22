@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Sir-MmD/dns-ui/internal/store"
+	"github.com/bashdhead/dns-ui/internal/store"
 )
 
 // sysHandler sends log records to stderr (journald) and to the syslog table for the Logs page.

@@ -1,4 +1,4 @@
-import { $, ApiError, post, start } from '../common';
+import { $, ApiError, post, resetMyIPCheck, start } from '../common';
 
 start(() => {
   const form = $<HTMLFormElement>('form'), u = $<HTMLInputElement>('u'), p = $<HTMLInputElement>('p');
@@ -27,6 +27,7 @@ start(() => {
     try {
       const r = await post<{ ok?: boolean; need_code?: boolean }>('login', { username: u.value, password: p.value, code: otp.map(x => x.value).join('') });
       if (r.need_code) { $('otp-row').hidden = false; showErr(''); otp[0].focus(); return; }
+      resetMyIPCheck();
       location.href = './';
     } catch (err) {
       showErr(err instanceof ApiError ? err.message.charAt(0).toUpperCase() + err.message.slice(1) + '.' : String(err));

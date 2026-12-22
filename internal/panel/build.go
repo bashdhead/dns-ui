@@ -4,13 +4,13 @@ import (
 	"net/netip"
 	"time"
 
-	"github.com/Sir-MmD/dns-ui/internal/config"
-	"github.com/Sir-MmD/dns-ui/internal/dnssrv"
-	"github.com/Sir-MmD/dns-ui/internal/engine"
-	"github.com/Sir-MmD/dns-ui/internal/logs"
-	"github.com/Sir-MmD/dns-ui/internal/match"
-	"github.com/Sir-MmD/dns-ui/internal/resolver"
-	"github.com/Sir-MmD/dns-ui/internal/store"
+	"github.com/bashdhead/dns-ui/internal/config"
+	"github.com/bashdhead/dns-ui/internal/dnssrv"
+	"github.com/bashdhead/dns-ui/internal/engine"
+	"github.com/bashdhead/dns-ui/internal/logs"
+	"github.com/bashdhead/dns-ui/internal/match"
+	"github.com/bashdhead/dns-ui/internal/resolver"
+	"github.com/bashdhead/dns-ui/internal/store"
 )
 
 // snapshot is everything read from the database for one rebuild.

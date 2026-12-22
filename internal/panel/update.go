@@ -15,12 +15,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Sir-MmD/dns-ui/internal/config"
-	"github.com/Sir-MmD/dns-ui/internal/store"
-	"github.com/Sir-MmD/dns-ui/internal/version"
+	"github.com/bashdhead/dns-ui/internal/config"
+	"github.com/bashdhead/dns-ui/internal/store"
+	"github.com/bashdhead/dns-ui/internal/version"
 )
 
-const releasesAPI = "https://api.github.com/repos/Sir-MmD/dns-ui/releases/latest"
+const releasesAPI = "https://api.github.com/repos/bashdhead/dns-ui/releases/latest"
 
 func versionString() string { return version.Version }
 
@@ -223,7 +223,7 @@ func binarySum(ctx context.Context, arch string) (string, error) {
 	if arch == runtime.GOARCH {
 		return exeSum()
 	}
-	sums, err := downloadBytes(ctx, "https://github.com/Sir-MmD/dns-ui/releases/download/"+version.Version+"/sha256sums.txt")
+	sums, err := downloadBytes(ctx, "https://github.com/bashdhead/dns-ui/releases/download/"+version.Version+"/sha256sums.txt")
 	if err != nil {
 		return "", err
 	}

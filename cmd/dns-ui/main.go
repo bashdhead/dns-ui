@@ -19,11 +19,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Sir-MmD/dns-ui/internal/config"
-	"github.com/Sir-MmD/dns-ui/internal/node"
-	"github.com/Sir-MmD/dns-ui/internal/panel"
-	"github.com/Sir-MmD/dns-ui/internal/store"
-	"github.com/Sir-MmD/dns-ui/internal/version"
+	"github.com/bashdhead/dns-ui/internal/config"
+	"github.com/bashdhead/dns-ui/internal/node"
+	"github.com/bashdhead/dns-ui/internal/panel"
+	"github.com/bashdhead/dns-ui/internal/store"
+	"github.com/bashdhead/dns-ui/internal/version"
 	"golang.org/x/sys/unix"
 )
 

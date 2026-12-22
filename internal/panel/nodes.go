@@ -8,10 +8,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Sir-MmD/dns-ui/internal/engine"
-	"github.com/Sir-MmD/dns-ui/internal/logs"
-	"github.com/Sir-MmD/dns-ui/internal/node"
-	"github.com/Sir-MmD/dns-ui/internal/store"
+	"github.com/bashdhead/dns-ui/internal/engine"
+	"github.com/bashdhead/dns-ui/internal/logs"
+	"github.com/bashdhead/dns-ui/internal/node"
+	"github.com/bashdhead/dns-ui/internal/store"
 )
 
 // Live is what the panel knows about a node right now (not stored).

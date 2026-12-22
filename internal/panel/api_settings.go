@@ -14,12 +14,12 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Sir-MmD/dns-ui/internal/config"
-	"github.com/Sir-MmD/dns-ui/internal/geo"
-	"github.com/Sir-MmD/dns-ui/internal/resolver"
-	"github.com/Sir-MmD/dns-ui/internal/store"
-	"github.com/Sir-MmD/dns-ui/internal/totp"
-	"github.com/Sir-MmD/dns-ui/internal/version"
+	"github.com/bashdhead/dns-ui/internal/config"
+	"github.com/bashdhead/dns-ui/internal/geo"
+	"github.com/bashdhead/dns-ui/internal/resolver"
+	"github.com/bashdhead/dns-ui/internal/store"
+	"github.com/bashdhead/dns-ui/internal/totp"
+	"github.com/bashdhead/dns-ui/internal/version"
 )
 
 const secretMask = "********"

@@ -2,9 +2,21 @@
   <img src="web/static/logo.svg" alt="" width="88">
 </p>
 
-<h1 align="center">DNS-UI</h1>
+<h1 align="center">DNS-UI · bashdhead fork</h1>
 
 <p align="center">Smart DNS server and web panel for reaching services that block your country.</p>
+
+This is [bashdhead's fork](https://github.com/bashdhead/dns-ui) of
+[DNS-UI by Sir-MmD](https://github.com/Sir-MmD/dns-ui). Credit for the original
+panel, design, DNS server and forwarding engine belongs to **Sir-MmD** and the
+upstream contributors. This fork adds automatic IPv4/IPv6 client registration
+after sign-in and **Clients > Fetch my IP**, with duplicate detection.
+It is maintained independently and is not an official upstream release.
+
+Installers, application updates, node binaries and Docker images use this
+repository's own releases. The upstream license and copyright notice are kept in
+[LICENSE](LICENSE). Geo files still come from
+[Loyalsoldier/v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat).
 
 <p align="center">
   <img src="docs/screenshots/overview.png" alt="DNS-UI overview page" width="900">
@@ -22,6 +34,7 @@ Gemini and Spotify.
 - Layer 7 (SNI) and Layer 4 (port) forwarding
 - Remote nodes over mutual TLS, added with one command
 - Client whitelist with data limits, speed caps and expiry dates
+- Automatically add your public IPv4 and IPv6 after sign-in, or use **Clients > Fetch my IP**
 - Live stats and searchable logs
 - Let's Encrypt for a domain or a plain IP, two-factor sign-in, Telegram alerts and backups
 - One-click updates and a full REST API
@@ -51,7 +64,7 @@ Gemini and Spotify.
 Run as root on the panel server:
 
 ```sh
-bash <(curl -fsSL https://raw.githubusercontent.com/Sir-MmD/dns-ui/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/bashdhead/dns-ui/main/install.sh)
 ```
 
 The installer always installs the latest release. It asks for the sign-in
@@ -69,7 +82,7 @@ host's network like the installer's service, so nothing else may use ports 53,
 80 and 443.
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/Sir-MmD/dns-ui/main/compose.yaml
+curl -fsSLO https://raw.githubusercontent.com/bashdhead/dns-ui/main/compose.yaml
 docker compose up -d
 docker logs dns-ui
 ```
@@ -89,6 +102,25 @@ and `DNS_UI_EMAIL` turn on HTTPS. Layer 4 needs IP forwarding on the host:
 In the panel, open **Nodes > Add node** and run the command it shows as root on
 the new server. The command is valid for 30 minutes. The panel server itself can
 forward too, as "This server".
+
+## Adding your own IPs
+
+After you sign in, the panel detects and registers your available public IPv4 and
+IPv6 once per browser tab. **Clients > Fetch my IP** repeats the lookup and shows
+each address, whether it was added or already belongs to a client, and that
+client's name. Existing IP ranges count as already added too; their settings and
+usage are preserved. If IPv6 or IPv4 cannot be detected, the other still works.
+
+The browser contacts the IPv4-only and IPv6-only ipify HTTPS endpoints without
+panel credentials. A public direct connection to the panel is a fallback for a
+missing family. Private addresses are never used as a fallback. When forwarding
+headers are present, only the browser lookups are used. An unsuccessful lookup does not
+prevent sign-in; use **Fetch my IP** to retry.
+
+New addresses share a client named after your account and the first new IP,
+using the Add client defaults: all DNS groups, 50 GB per month, 2 Mbps after the
+limit, and no expiry. You can edit these in Clients. Addresses are also saved in
+public mode, ready for when you switch to whitelist mode.
 
 ## How it works
 
@@ -176,7 +208,7 @@ The **API** page in the panel documents every call.
 Needs Go 1.27.4+, Node.js with npm, and curl.
 
 ```sh
-git clone https://github.com/Sir-MmD/dns-ui.git
+git clone https://github.com/bashdhead/dns-ui.git
 cd dns-ui
 ./build.sh
 ```

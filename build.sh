@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 ARCHES=(amd64 arm64)
 GEO=internal/geo/data
 GEO_REL=https://github.com/Loyalsoldier/v2ray-rules-dat/releases
-VERSION_PKG=github.com/Sir-MmD/dns-ui/internal/version
+VERSION_PKG=github.com/bashdhead/dns-ui/internal/version
 
 if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
   BOLD=$'\e[1m' BLUE=$'\e[1;34m' RED=$'\e[1;31m' YELLOW=$'\e[1;33m' OFF=$'\e[0m'

@@ -6,9 +6,9 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/Sir-MmD/dns-ui/internal/config"
-	"github.com/Sir-MmD/dns-ui/internal/store"
-	"github.com/Sir-MmD/dns-ui/internal/version"
+	"github.com/bashdhead/dns-ui/internal/config"
+	"github.com/bashdhead/dns-ui/internal/store"
+	"github.com/bashdhead/dns-ui/internal/version"
 )
 
 // Nodes follow the panel's version. With "Update nodes too" on, a node that answers with

@@ -1,6 +1,7 @@
 // Shared code for every DNS-UI page: API calls, the rail and top bar, theme and theme editor,
 // modals, toasts, paging and small formatters.
 import { SPRITE } from './sprite';
+import { discoverMyIPs, myIPMessage, type MyIPResult } from './my-ip';
 
 // ---------- API ----------
 
@@ -34,6 +35,35 @@ export const post = <T = any>(p: string, b?: unknown) => api<T>('POST', p, b ?? 
 export const put = <T = any>(p: string, b?: unknown) => api<T>('PUT', p, b ?? {});
 export const patch = <T = any>(p: string, b?: unknown) => api<T>('PATCH', p, b ?? {});
 export const del = <T = any>(p: string) => api<T>('DELETE', p);
+
+// ---------- the signed-in user's public IPs ----------
+
+const MY_IP_CHECKED = 'dns-ui-my-ip-checked';
+let myIPRequest: Promise<MyIPResult> | null = null;
+
+export function resetMyIPCheck() {
+  try { sessionStorage.removeItem(MY_IP_CHECKED); } catch { /* private mode */ }
+}
+
+/** Detect and register available public address families, sharing concurrent requests. */
+export function fetchMyIPs(): Promise<MyIPResult> {
+  if (!myIPRequest) {
+    myIPRequest = discoverMyIPs().then(ips => post<MyIPResult>('clients/my-ip', { ips })).then(result => {
+      try { sessionStorage.setItem(MY_IP_CHECKED, '1'); } catch { /* private mode */ }
+      document.dispatchEvent(new CustomEvent<MyIPResult>('clients:my-ip', { detail: result }));
+      return result;
+    }).finally(() => { myIPRequest = null; });
+  }
+  return myIPRequest;
+}
+
+function autoFetchMyIPs() {
+  try { if (sessionStorage.getItem(MY_IP_CHECKED)) return; } catch { /* private mode */ }
+  fetchMyIPs().then(result => toast(myIPMessage(result))).catch(e => {
+    if (e instanceof ApiError && e.status === 401) return;
+    toast('Could not add your IPs automatically. Use Fetch my IP in Clients to retry. ' + (e instanceof Error ? e.message : String(e)), 'err');
+  });
+}
 
 // ---------- small helpers ----------
 
@@ -539,6 +569,7 @@ export function start(page: (s: Status | null) => void | Promise<void>, opts: { 
     new MutationObserver(() => { clearTimeout(lt); lt = window.setTimeout(labelTables, 30); }).observe(document.body, { childList: true, subtree: true });
     try { await page(status); } catch (e) { fail(e); }
     labelTables();
+    if (opts.chrome !== false) autoFetchMyIPs();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 }

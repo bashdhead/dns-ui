@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # DNS-UI installer and updater, pacman style. It takes no options: run it as root and answer
 # the questions.
+# bashdhead fork of DNS-UI by Sir-MmD. Original project and license: see README.md and LICENSE.
 #
-#   bash <(curl -fsSL https://raw.githubusercontent.com/Sir-MmD/dns-ui/main/install.sh)
+#   bash <(curl -fsSL https://raw.githubusercontent.com/bashdhead/dns-ui/main/install.sh)
 #
 # It installs the latest GitHub release. On a server that already has DNS-UI it updates it when
 # a newer release exists, and keeps all its data. To install a build of your own instead (from
@@ -10,7 +11,7 @@
 set -euo pipefail
 export LC_ALL=C
 
-REPO=Sir-MmD/dns-ui
+REPO=bashdhead/dns-ui
 BIN=/usr/local/bin/dns-ui
 DIR=/etc/dns-ui
 

@@ -18,6 +18,8 @@
 .gate .icon{ width:32px; height:32px; color:var(--text-3); }
 .gate b{ color:var(--text); font-size:calc(15px*var(--fs)); }
 .two-in{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.my-ips{ margin-bottom:14px; font-size:calc(13px*var(--fs)); line-height:1.6; overflow-wrap:anywhere; }
+.my-ips p + p{ margin-top:6px; }
 @media (max-width:760px){
   .lt td:nth-child(3),.lt td:nth-child(4){ flex:1 1 40%; }
   .use{ min-width:0; }
@@ -30,14 +32,18 @@
   <div class="main">
     <header data-topbar></header>
     <main class="content">
-      <div id="on">
         <div class="head">
           <h1>Clients</h1>
           <div class="btn-row">
+            <button class="btn" type="button" id="fetch-my-ip"><svg class="icon icon-14"><use href="#i-refresh"></use></svg>Fetch my IP</button>
+            <div class="btn-row" id="client-tools">
             <label class="search"><svg class="icon icon-16"><use href="#i-search"></use></svg><input id="q" placeholder="Search name or IP" aria-label="Search clients"></label>
             <button class="btn btn--primary" data-modal="m-client" data-new><svg class="icon icon-14"><use href="#i-plus"></use></svg>Add client</button>
+            </div>
           </div>
         </div>
+        <div class="c-card my-ips" id="my-ip-result" role="status" aria-live="polite" hidden></div>
+      <div id="on">
         <section class="c-card flush">
           <table class="lt">
             <thead><tr><th style="width:56px"></th><th>Name</th><th>IPs</th><th>DNS groups</th><th>Usage</th><th>After limit</th><th>Expires</th><th style="width:80px"></th></tr></thead>

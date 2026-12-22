@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Sir-MmD/dns-ui/internal/store"
+	"github.com/bashdhead/dns-ui/internal/store"
 )
 
 type clientOut struct {
@@ -59,6 +59,8 @@ func (w *webServer) getClient(rw http.ResponseWriter, r *http.Request) {
 }
 
 func (w *webServer) saveClient(rw http.ResponseWriter, r *http.Request) {
+	w.clientsMu.Lock()
+	defer w.clientsMu.Unlock()
 	var in store.Client
 	if err := readJSON(r, &in); err != nil {
 		writeErr(rw, 400, err.Error())
@@ -158,6 +160,8 @@ func (w *webServer) saveClient(rw http.ResponseWriter, r *http.Request) {
 }
 
 func (w *webServer) toggleClient(rw http.ResponseWriter, r *http.Request) {
+	w.clientsMu.Lock()
+	defer w.clientsMu.Unlock()
 	var in struct {
 		Enabled bool `json:"enabled"`
 	}
@@ -182,6 +186,8 @@ func (w *webServer) toggleClient(rw http.ResponseWriter, r *http.Request) {
 }
 
 func (w *webServer) deleteClient(rw http.ResponseWriter, r *http.Request) {
+	w.clientsMu.Lock()
+	defer w.clientsMu.Unlock()
 	c, err := w.p.DB.Client(pathID(r))
 	if err != nil {
 		writeErr(rw, 404, "no such client")
@@ -194,6 +200,8 @@ func (w *webServer) deleteClient(rw http.ResponseWriter, r *http.Request) {
 }
 
 func (w *webServer) resetClient(rw http.ResponseWriter, r *http.Request) {
+	w.clientsMu.Lock()
+	defer w.clientsMu.Unlock()
 	c, err := w.p.DB.Client(pathID(r))
 	if err != nil {
 		writeErr(rw, 404, "no such client")

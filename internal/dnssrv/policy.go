@@ -4,7 +4,7 @@ import (
 	"net/netip"
 	"sort"
 
-	"github.com/Sir-MmD/dns-ui/internal/match"
+	"github.com/bashdhead/dns-ui/internal/match"
 )
 
 // Target is where a group forwards to: the address clients get for L7.

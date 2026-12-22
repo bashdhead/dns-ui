@@ -19,7 +19,7 @@ import (
 	"github.com/klauspost/compress/zstd"
 	"golang.org/x/crypto/scrypt"
 
-	"github.com/Sir-MmD/dns-ui/internal/store"
+	"github.com/bashdhead/dns-ui/internal/store"
 )
 
 // Backups are one .tar.zst with the database (logs included), the node CA and the SSL files.

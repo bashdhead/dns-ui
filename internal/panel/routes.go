@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Sir-MmD/dns-ui/internal/config"
-	"github.com/Sir-MmD/dns-ui/internal/version"
+	"github.com/bashdhead/dns-ui/internal/config"
+	"github.com/bashdhead/dns-ui/internal/version"
 )
 
 // route is one API call. The API is registered from the routes list and the API page in the
@@ -181,11 +181,15 @@ func (w *webServer) routes() []route {
 			Params: []param{idParam}, Returns: okJSON, h: w.updateNodeNow},
 		{Method: "POST", Path: "/nodes/{id}/token", Group: "Nodes", Title: "New install command", Auth: admin,
 			Desc:   "A fresh install command, valid 30 minutes. Running it on a server makes that server this node; a node joined before is replaced and its old certificate stops working.",
-			Params: []param{idParam}, Returns: `{"install": "f=$(mktemp) && curl … --join …", "install_docker": "docker run -d --name dns-ui … -e DNS_UI_JOIN='…' ghcr.io/sir-mmd/dns-ui:v0.2.0", "expires": 1796558000}`, h: w.nodeToken},
+			Params: []param{idParam}, Returns: `{"install": "f=$(mktemp) && curl … --join …", "install_docker": "docker run -d --name dns-ui … -e DNS_UI_JOIN='…' ghcr.io/bashdhead/dns-ui:v0.2.0", "expires": 1796558000}`, h: w.nodeToken},
 		{Method: "POST", Path: "/node/join", Group: "Nodes", Title: "Join (used by node.sh)", Auth: "node",
 			Desc: "Called by a new node with its install token, not by API clients. The token's secret never travels: both sides prove they hold it with an HMAC of the request and of the answer.", h: w.nodeJoin},
 
 		// ---- clients ----
+		{Method: "POST", Path: "/clients/my-ip", Group: "Clients", Title: "Fetch my IP", Auth: admin,
+			Desc:   "Registers the browser's public IPv4 and IPv6 addresses. A public direct connection supplies a missing address family. Existing addresses and ranges return added: false and their owning client, without changing that client's settings. New addresses share one enabled client with all DNS groups, a 50 GB monthly limit and 2 Mbps after the limit. The panel also calls this automatically after sign-in.",
+			Params: []param{p("ips", "body", "string[]", false, "Up to one public IPv4 and one public IPv6 address detected by the browser; omit for the connection address")},
+			Body:   `{"ips": ["198.51.100.7", "2001:db8::7"]}`, Returns: `{"addresses": [{"ip": "198.51.100.7", "added": false, "client": ` + clientJSON + `}]}`, h: w.fetchMyIP},
 		{Method: "GET", Path: "/clients", Group: "Clients", Title: "List clients", Auth: admin, Desc: "Whitelisted clients, each with its own data limit and speed. They apply in whitelist mode (PUT /settings/general, whitelist).", Returns: "[" + clientJSON + "]", h: w.listClients},
 		{Method: "GET", Path: "/clients/{id}", Group: "Clients", Title: "Get a client", Auth: admin, Params: []param{idParam}, Returns: clientJSON, h: w.getClient},
 		{Method: "POST", Path: "/clients", Group: "Clients", Title: "Add a client", Auth: admin,

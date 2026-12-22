@@ -24,8 +24,8 @@ import (
 
 	"golang.org/x/crypto/acme"
 
-	"github.com/Sir-MmD/dns-ui/internal/config"
-	"github.com/Sir-MmD/dns-ui/internal/store"
+	"github.com/bashdhead/dns-ui/internal/config"
+	"github.com/bashdhead/dns-ui/internal/store"
 )
 
 // acmeState gets and renews the panel certificate from Let's Encrypt (HTTP-01 on port 80, or

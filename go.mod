@@ -1,4 +1,4 @@
-module github.com/Sir-MmD/dns-ui
+module github.com/bashdhead/dns-ui
 
 go 1.27.4
 

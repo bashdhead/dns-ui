@@ -9,10 +9,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Sir-MmD/dns-ui/internal/config"
-	"github.com/Sir-MmD/dns-ui/internal/store"
-	"github.com/Sir-MmD/dns-ui/internal/totp"
-	"github.com/Sir-MmD/dns-ui/internal/version"
+	"github.com/bashdhead/dns-ui/internal/config"
+	"github.com/bashdhead/dns-ui/internal/store"
+	"github.com/bashdhead/dns-ui/internal/totp"
+	"github.com/bashdhead/dns-ui/internal/version"
 )
 
 // ---- sign in ----
