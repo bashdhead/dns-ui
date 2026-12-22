@@ -111,16 +111,22 @@ each address, whether it was added or already belongs to a client, and that
 client's name. Existing IP ranges count as already added too; their settings and
 usage are preserved. If IPv6 or IPv4 cannot be detected, the other still works.
 
-The browser contacts the IPv4-only and IPv6-only ipify HTTPS endpoints without
-panel credentials. A public direct connection to the panel is a fallback for a
-missing family. Private addresses are never used as a fallback. When forwarding
-headers are present, only the browser lookups are used. An unsuccessful lookup does not
-prevent sign-in; use **Fetch my IP** to retry.
+IP detection does not depend on ipify, which is blocked on some Iranian networks.
+For each address family, the browser tries independent HTTPS services from
+icanhazip.com, ident.me and ip.sb without sending panel credentials. The first
+valid response wins; other requests are cancelled, with a four-second timeout.
+A public direct connection to the panel supplies a missing address family even
+when every external service is unreachable. Private addresses are never used as
+a fallback. When forwarding headers are present, only browser lookups are used.
+An unsuccessful lookup does not prevent sign-in; use **Fetch my IP** to retry.
+Provider availability varies by ISP, and both IP families require working
+connectivity on the user's network.
 
 New addresses share a client named after your account and the first new IP,
-using the Add client defaults: all DNS groups, 50 GB per month, 2 Mbps after the
-limit, and no expiry. You can edit these in Clients. Addresses are also saved in
-public mode, ready for when you switch to whitelist mode.
+using the Add client defaults: all DNS groups, unlimited traffic and speed
+(both limit fields set to 0), and no expiry. You can edit these in Clients.
+Addresses are also saved in public mode, ready for when you switch to whitelist
+mode.
 
 ## How it works
 

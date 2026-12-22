@@ -187,7 +187,7 @@ func (w *webServer) routes() []route {
 
 		// ---- clients ----
 		{Method: "POST", Path: "/clients/my-ip", Group: "Clients", Title: "Fetch my IP", Auth: admin,
-			Desc:   "Registers the browser's public IPv4 and IPv6 addresses. A public direct connection supplies a missing address family. Existing addresses and ranges return added: false and their owning client, without changing that client's settings. New addresses share one enabled client with all DNS groups, a 50 GB monthly limit and 2 Mbps after the limit. The panel also calls this automatically after sign-in.",
+			Desc:   "Registers the browser's public IPv4 and IPv6 addresses. A public direct connection supplies a missing address family. Existing addresses and ranges return added: false and their owning client, without changing that client's settings. New addresses share one enabled client with all DNS groups and unlimited traffic and speed (limit_gb: 0, speed_mbps: 0). The panel also calls this automatically after sign-in.",
 			Params: []param{p("ips", "body", "string[]", false, "Up to one public IPv4 and one public IPv6 address detected by the browser; omit for the connection address")},
 			Body:   `{"ips": ["198.51.100.7", "2001:db8::7"]}`, Returns: `{"addresses": [{"ip": "198.51.100.7", "added": false, "client": ` + clientJSON + `}]}`, h: w.fetchMyIP},
 		{Method: "GET", Path: "/clients", Group: "Clients", Title: "List clients", Auth: admin, Desc: "Whitelisted clients, each with its own data limit and speed. They apply in whitelist mode (PUT /settings/general, whitelist).", Returns: "[" + clientJSON + "]", h: w.listClients},

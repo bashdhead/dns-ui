@@ -80,7 +80,7 @@ start(async st => {
     v('c-on').checked = c ? c.enabled : true; v('c-name').value = c ? c.name : '';
     $<HTMLTextAreaElement>('c-ips').value = c ? c.ips.join('\n') : '';
     grp = c ? c.groups.slice() : []; scope = c && !c.all_groups ? 'sel' : 'all';
-    v('c-limit').value = String(c ? c.limit_gb : 50); v('c-speed').value = String(c ? c.speed_mbps : 2);
+    v('c-limit').value = String(c ? c.limit_gb : 0); v('c-speed').value = String(c ? c.speed_mbps : 0);
     $<HTMLSelectElement>('c-reset').value = c ? c.reset : 'month';
     v('c-exp').value = c ? c.expires : '';
     $('c-reset-use').hidden = !c;

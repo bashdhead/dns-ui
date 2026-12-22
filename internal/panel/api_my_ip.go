@@ -94,7 +94,7 @@ func (w *webServer) registerMyIPs(ips []netip.Addr, name string) (myIPResult, *s
 		return result, nil, err
 	}
 	owners := make([]*store.Client, len(ips))
-	c := &store.Client{Enabled: true, AllGroups: true, Groups: []int64{}, LimitGB: 50, SpeedMbps: 2, Reset: "month"}
+	c := &store.Client{Enabled: true, AllGroups: true, Groups: []int64{}, LimitGB: 0, SpeedMbps: 0, Reset: "month"}
 	for i, a := range ips {
 		owners[i] = clientForIP(clients, a)
 		if owners[i] == nil {

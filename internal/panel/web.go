@@ -302,7 +302,7 @@ func (w *webServer) page(rw http.ResponseWriter, r *http.Request, name string) {
 	}
 	rw.Header().Set("Content-Type", "text/html; charset=utf-8")
 	rw.Header().Set("Cache-Control", "no-store")
-	rw.Header().Set("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.ipify.org https://api6.ipify.org; frame-ancestors 'none'")
+	rw.Header().Set("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://ipv4.icanhazip.com https://ipv6.icanhazip.com https://v4.ident.me https://v6.ident.me https://api-ipv4.ip.sb https://api-ipv6.ip.sb; frame-ancestors 'none'")
 	rw.Write(b)
 }
 

@@ -193,7 +193,7 @@ func TestRegisterMyIPsConcurrent(t *testing.T) {
 		t.Fatalf("concurrent calls created duplicates: clients=%v additions=%d err=%v", clients, additions.Load(), err)
 	}
 	c := clients[0]
-	if !reflect.DeepEqual(c.IPs, []string{"198.51.100.7", "2001:db8::7"}) || !c.Enabled || !c.AllGroups || c.LimitGB != 50 || c.SpeedMbps != 2 || c.Reset != "month" || c.Expires != "" {
+	if !reflect.DeepEqual(c.IPs, []string{"198.51.100.7", "2001:db8::7"}) || !c.Enabled || !c.AllGroups || c.LimitGB != 0 || c.SpeedMbps != 0 || c.Reset != "month" || c.Expires != "" {
 		t.Fatalf("unexpected new client: %+v", c)
 	}
 }
